@@ -1,0 +1,387 @@
+<!DOCTYPE html>  
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>TANG WING LUN LOUIS | 線上履歷</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #020617;
+      --card: #0b1220;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --border: rgba(148, 163, 184, 0.3);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b, #020617);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+
+    header.hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      background: linear-gradient(135deg,#38bdf8,#a855f7);
+      padding: 3px;
+      flex-shrink: 0;
+    }
+    .avatar-inner {
+      width: 100%;
+      height: 85%;
+      border-radius: inherit;
+      background: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .hero-main {
+      flex: 1;
+      min-width: 240px;
+    }
+    .hero-main h1 {
+      margin: 0 0 4px;
+      font-size: 32.5px;
+    }
+    .hero-title {
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .hero-summary {
+      margin: 0;
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: transparent;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, transform 0.1s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      background: var(--accent-soft);
+    }
+    .btn-primary:hover {
+      background: #0ea5e9;
+      color: #0b1220;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.3fr);
+      gap: 20px;
+    }
+
+    section {
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.7);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .info-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+      font-size: 14px;
+    }
+    .info-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 0;
+    }
+    .info-label {
+      color: var(--muted);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .pill {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--muted);
+    }
+
+    .subheading {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .sub-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+      font-size: 14px;
+    }
+    .list li + li {
+      margin-top: 10px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.4);
+      padding-top: 8px;
+    }
+
+    ul.bullets {
+      margin: 4px 0 0 18px;
+      padding: 0;
+      font-size: 13px;
+    }
+    ul.bullets li + li {
+      margin-top: 2px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .shell {
+        padding: 20px 14px 32px;
+      }
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      header.hero {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Hero / Header -->
+    <header class="hero">
+      <div class="avatar">
+        <div class="avatar-inner">L</div>
+      </div>
+      <div class="hero-main">
+        <h1>TANG WING LUN LOUIS</h1>
+        <div class="hero-title">IVE機械工程畢業生</div>
+        <p class="hero-summary">
+          畢業於香港專業教育學院（IVE）機械工程系，擅長雙語技術寫作、工程報告翻譯與安全管理文件編寫，能將複雜的工程與安全概念轉化為清晰且可執行的程序。現正積極準備工程師職位申請與專業註冊，並持續提升文件品質與合規性。對能源管理、BMS–IoT 整合及可持續建築實踐特別有興趣。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:你的真實Email@example.com">聯絡我</a>
+          <a class="btn" href="https://github.com/louis2569" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- 左側：About / Experience / Projects -->
+      <div>
+        <!-- About -->
+        <section>
+          <div class="section-title">About</div>
+          <div class="card">
+            <p class="muted" style="margin: 0; line-height: 1.7;">
+              畢業於香港專業教育學院機械工程系，曾於建築工地完成三個月實習，專注於現場檢查、技術問題跟進及安全文件支援，累積實務經驗。現居香港，正積極尋找工程師或助理工程師的全職機會，同時準備專業註冊（如 HKIE、RPE），希望在職場中展現技術能力與專業紀律。<br /><br />
+              我擅長雙語技術寫作、工程報告翻譯與安全管理文件專業化，能將複雜概念整理為清晰、具可操作性的標準程序。未來期望在能源管理、BMS–IoT 系統整合及可持續建築領域發展，透過職涯與團隊合作，累積專業聲譽與領導力。
+            </p>
+          </div>
+        </section>
+
+        <!-- Experience -->
+        <section>
+          <div class="section-title">Experience</div>
+          <div class="card">
+            <ul class="list">
+              <li>
+                <div class="subheading">建築工地實習 – 機械工程相關工作</div>
+                <div class="sub-meta">實習生 ・ 2026.01 - 2026.04 ・ Hong Kong</div>
+                <ul class="bullets">
+                  <li>協助進行工地現場巡查與紀錄，包括水壓測試、設備安裝情況及施工進度追蹤。</li>
+                  <li>整理並翻譯安全管理及技術文件，提升文件專業度與合規性，減少內容模糊與錯漏。</li>
+                  <li>以 Excel 製作及更新檢查清單與報表，協助團隊更有效掌握現場狀況與測試結果。</li>
+                  <li>初步接觸並使用 AutoCAD 進行基本圖則閱讀與簡單標註，培養對圖紙與現場對應的理解。</li>
+                </ul>
+              </li>
+              <li>
+                <div class="subheading">其他相關經驗與專案</div>
+                <div class="sub-meta">學術 / 個人項目 ・ 2024 - 2026 ・ Hong Kong</div>
+                <ul class="bullets">
+                  <li>在學期間參與多個與機械設計及安全評估相關的課堂專案，負責資料整理與報告撰寫。</li>
+                  <li>Project善用「問題分析 → 方案制定 → 結果呈現」的流程，提升技術文件的結構與說服力。</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Projects -->
+        <section>
+          <div class="section-title">Projects</div>
+          <div class="card">
+            <ul class="list">
+              <li>
+                <div class="subheading">工程安全文件標準化範本（個人練習）</div>
+                <div class="sub-meta">個人專案 ・ 內容：安全程序文件與檢查清單整理</div>
+                <p style="margin: 4px 0 4px; font-size: 14px;">
+                  針對工地常見安全流程（如水壓測試、個人防護裝備檢查），整理標準化文件範本，方便現場人員理解與應用。
+                </p>
+                <div class="pill-row">
+                  <!-- 如果有連結再補上.,. -->
+                  <!-- <a href="#" target="_blank" class="pill">Sample Document</a> -->
+                </div>
+              </li>
+              <li>
+                <div class="subheading">技術報告雙語翻譯與重寫練習</div>
+                <div class="sub-meta">Side Project ・ 內容：中英工程文件翻譯與重構</div>
+                <p style="margin: 4px 0 4px; font-size: 14px;">
+                  選取模擬的工程報告，進行中英雙語翻譯與重寫，專注在用詞準確度、邏輯清晰度與專業的維持。
+                </p>
+                <div class="pill-row">
+                  <!-- <a href="#" target="_blank" class="pill">Document Samples</a> -->
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- 右側：Profile / Skills / Status -->
+      <div>
+        <!-- Profile -->
+        <section>
+          <div class="section-title">Profile</div>
+          <div class="card">
+            <ul class="info-list">
+              <li>
+                <span class="info-label">姓名</span>
+                <span>TANG WING LUN LOUIS</span>
+              </li>
+              <li>
+                <span class="info-label">所在地</span>
+                <span>Hong Kong</span>
+              </li>
+              <li>
+                <span class="info-label">Email</span>
+                <span><a href="mailto:louis61008053@gmail.com">louis61008053@gmail.com</a></span>
+              </li>
+              <li>
+                <span class="info-label">GitHub</span>
+                <span><a href="https://github.com/louis2569" target="_blank">louis2569</a></span>
+              </li>
+              <li>
+                <span class="info-label">LinkedIn</span>
+                <span><a href="#" target="_blank">（-）</a></span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Skills -->
+        <section>
+          <div class="section-title">Skills</div>
+          <div class="card">
+            <div style="font-size: 14px;">
+              <strong>技術與工具</strong>
+              <div class="pill-row">
+                <span class="pill">工程圖則基本閱讀（AutoCAD）</span>
+                <span class="pill">Microsoft Excel / Word</span>
+                <span class="pill">文件排版統一</span>
+              </div>
+              <strong style="display:block;margin-top:10px;">語言能力</strong>
+              <div class="pill-row">
+                <span class="pill">中文（粵語 / 普通話）</span>
+                <span class="pill">英文（技術文件閱讀與寫）</span>
+              </div>
+              <strong style="display:block;margin-top:10px;">其他</strong>
+              <div class="pill-row">
+                <span class="pill">雙語技術寫作</span>
+                <span class="pill">安全管理文件整理</span>
+                <span class="pill">團隊協作與溝通</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Status -->
+        <section>
+          <div class="section-title">Status</div>
+          <div class="card">
+            <span class="pill">開放工程師 / 助理工程師職位機會，歡迎聯絡</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</body>
+</html> 
